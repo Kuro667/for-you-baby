@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>for you 🌹</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+
+html,body{
+  margin:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+}
+
+body{
+  background:
+    radial-gradient(circle at 50% 38%, #42000e 0%, #210006 42%, #080002 100%);
+  color:#fff;
+  font-family:Georgia, serif;
+}
+
+/* BACKGROUND GLOW */
+.glow{
+  position:fixed;
+  width:450px;
+  height:450px;
+  border-radius:50%;
+  background:#b0002c;
+  filter:blur(150px);
+  opacity:.13;
+  pointer-events:none;
+}
+
+.glow.one{
+  top:-220px;
+  left:-180px;
+}
+
+.glow.two{
+  bottom:-250px;
+  right:-180px;
+}
+
+/* PARTICLES */
+#particles{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:2;
+}
+
+.spark{
+  position:absolute;
+  width:3px;
+  height:3px;
+  border-radius:50%;
+  background:#ff4565;
+  box-shadow:0 0 10px #ff123c;
+  animation:twinkle 2s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle{
+  from{
+    opacity:.15;
+    transform:scale(.6);
+  }
+
+  to{
+    opacity:1;
+    transform:scale(1.6);
+  }
+}
+
+/* FALLING ROSES */
+#rose-rain{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:20;
+  overflow:hidden;
+}
+
+.falling-rose{
+  position:absolute;
+  top:-120px;
+  animation:fall linear forwards;
+  filter:drop-shadow(0 5px 8px rgba(0,0,0,.45));
+}
+
+@keyframes fall{
+  0%{
+    transform:
+      translate3d(0,-120px,0)
+      rotate(0deg)
+      scale(var(--scale));
+    opacity:0;
+  }
+
+  8%{
+    opacity:var(--opacity);
+  }
+
+  100%{
+    transform:
+      translate3d(var(--drift),115vh,0)
+      rotate(var(--rotate))
+      scale(var(--scale));
+    opacity:.8;
+  }
+}
+
+/* BIG BLURRED ROSES FOR DEPTH */
+.falling-rose.big{
+  filter:
+    blur(2px)
+    drop-shadow(0 8px 15px rgba(0,0,0,.5));
+}
+
+.falling-rose.blur{
+  filter:
+    blur(5px)
+    drop-shadow(0 8px 15px rgba(0,0,0,.4));
+  opacity:.45 !important;
+}
+
+/* BOTTOM ROSE BED */
+.rose-bed{
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:-40px;
+  height:31vh;
+  min-height:230px;
+  z-index:5;
+  pointer-events:none;
+  overflow:hidden;
+
+  background:
+    linear-gradient(
+      to top,
+      rgba(80,0,15,.95),
+      rgba(45,0,8,.55),
+      transparent
+    );
+}
+
+.bottom-rose{
+  position:absolute;
+  display:block;
+  filter:
+    drop-shadow(0 10px 18px rgba(0,0,0,.8))
+    drop-shadow(0 0 15px rgba(255,0,45,.2));
+
+  animation:sway 4s ease-in-out infinite alternate;
+}
+
+@keyframes sway{
+  from{
+    margin-bottom:0;
+  }
+
+  to{
+    margin-bottom:8px;
+  }
+}
+
+.r1{
+  left:-8%;
+  bottom:-20px;
+  font-size:150px;
+  transform:rotate(-15deg);
+}
+
+.r2{
+  left:8%;
+  bottom:10px;
+  font-size:105px;
+  transform:rotate(10deg);
+  animation-delay:.7s;
+}
+
+.r3{
+  left:23%;
+  bottom:-30px;
+  font-size:170px;
+  transform:rotate(-8deg);
+  animation-delay:1.4s;
+}
+
+.r4{
+  left:42%;
+  bottom:-45px;
+  font-size:190px;
+  transform:rotate(-3deg);
+  animation-delay:.4s;
+}
+
+.r5{
+  right:23%;
+  bottom:-30px;
+  font-size:165px;
+  transform:rotate(9deg);
+  animation-delay:1s;
+}
+
+.r6{
+  right:8%;
+  bottom:10px;
+  font-size:105px;
+  transform:rotate(-10deg);
+  animation-delay:1.8s;
+}
+
+.r7{
+  right:-8%;
+  bottom:-20px;
+  font-size:150px;
+  transform:rotate(15deg);
+  animation-delay:2.2s;
+}
+
+/* MAIN SCREEN */
+.screen{
+  position:relative;
+  z-index:10;
+  width:100%;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:25px;
+}
+
+.intro{
+  width:min(100%,430px);
+  text-align:center;
+  margin-top:-12vh;
+  animation:appear 1.2s ease forwards;
+}
+
+@keyframes appear{
+  from{
+    opacity:0;
+    transform:translateY(25px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.title{
+  margin:0;
+  font-size:clamp(3.3rem,12vw,5.5rem);
+  font-weight:normal;
+  font-style:italic;
+  letter-spacing:-3px;
+  text-shadow:
+    0 0 12px rgba(255,255,255,.3),
+    0 0 35px rgba(255,0,45,.3);
+}
+
+.heart{
+  font-size:2rem;
+  margin:8px 0 20px;
+  color:#ffd6dc;
+  text-shadow:0 0 15px #ff0038;
+}
+
+.subtitle{
+  margin:0 0 35px;
+  color:#ead7da;
+  font-size:clamp(1rem,4vw,1.25rem);
+  line-height:1.65;
+}
+
+.open-btn{
+  border:1px solid #ec5068;
+  border-radius:50px;
+  min-width:260px;
+  padding:16px 30px;
+
+  background:rgba(110,0,25,.22);
+  color:#fff;
+
+  font-family:Georgia,serif;
+  font-size:1.1rem;
+
+  cursor:pointer;
+
+  box-shadow:
+    0 0 20px rgba(255,0,55,.35),
+    inset 0 0 20px rgba(255,0,55,.08);
+
+  transition:.25s;
+}
+
+.open-btn:active{
+  transform:scale(.96);
+}
+
+.open-btn:hover{
+  background:rgba(180,0,40,.38);
+  box-shadow:0 0 35px rgba(255,0,55,.55);
+}
+
+/* NOTE */
+#note-wrap{
+  display:none;
+
+  position:fixed;
+  z-index:30;
+
+  left:50%;
+  bottom:6vh;
+
+  width:min(88vw,420px);
+
+  transform:translateX(-50%);
+  animation:noteUp 1s cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+@keyframes noteUp{
+  from{
+    opacity:0;
+    transform:
+      translate(-50%,100px)
+      rotate(-6deg);
+  }
+
+  to{
+    opacity:1;
+    transform:
+      translate(-50%,0)
+      rotate(-2deg);
+  }
+}
+
+.note{
+  position:relative;
+  padding:34px 28px;
+
+  color:#32191d;
+
+  background:
+    linear-gradient(
+      135deg,
+      #e5cec5 0%,
+      #f7e9e0 45%,
+      #d4bbb2 100%
+    );
+
+  box-shadow:
+    0 20px 60px rgba(0,0,0,.65);
+
+  clip-path:polygon(
+    2% 3%,12% 0%,25% 2%,38% 0%,
+    50% 2%,63% 0%,76% 3%,90% 0%,
+    98% 4%,100% 17%,98% 32%,
+    100% 47%,98% 64%,100% 80%,
+    96% 98%,82% 100%,66% 98%,
+    50% 100%,35% 98%,18% 100%,
+    3% 96%,0% 80%,2% 64%,
+    0% 47%,2% 30%,0% 13%
+  );
+}
+
+.note-content{
+  position:relative;
+  transform:rotate(-1deg);
+}
+
+.note h2{
+  margin:0 0 18px;
+  font-size:1.25rem;
+  font-weight:normal;
+}
+
+.note p{
+  margin:0;
+  font-family:"Courier New", monospace;
+  font-size:clamp(.82rem,3.5vw,1rem);
+  line-height:1.7;
+}
+
+.note .last{
+  margin-top:20px;
+  color:#a40028;
+  font-style:italic;
+}
+
+/* INTRO EXIT */
+body.opened .intro{
+  animation:fadeOut .5s forwards;
+}
+
+@keyframes fadeOut{
+  to{
+    opacity:0;
+    transform:translateY(-25px);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow one"></div>
+<div class="glow two"></div>
+
+<div id="particles"></div>
+<div id="rose-rain"></div>
+
+<div class="rose-bed">
+  <span class="bottom-rose r1">🌹</span>
+  <span class="bottom-rose r2">🌹</span>
+  <span class="bottom-rose r3">🌹</span>
+  <span class="bottom-rose r4">🌹</span>
+  <span class="bottom-rose r5">🌹</span>
+  <span class="bottom-rose r6">🌹</span>
+  <span class="bottom-rose r7">🌹</span>
+</div>
+
+<div class="screen">
+  <div class="intro" id="intro">
+    <h1 class="title">for you</h1>
+    <div class="heart">♡</div>
+    <p class="subtitle">
+      it's just a few virtual roses,<br>
+      but it comes from a real heart.
+    </p>
+    <button class="open-btn" onclick="openRoses()">
+      open your roses ♡
+    </button>
+  </div>
+</div>
+
+<div id="note-wrap">
+  <div class="note">
+    <div class="note-content">
+      <h2>hey you,</h2>
+      <p>
+        i know flowers won't solve everything,
+        but i still wanted to give you something
+        that reminds you that you're special.
+        <br><br>
+        you mean a lot to me, and i'm really
+        lucky to have you in my life.
+      </p>
+      <p class="last">
+        so yeah... these are for you. ♡
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+const roseRain = document.getElementById("rose-rain");
+const particles = document.getElementById("particles");
+
+function createRose(extraBig = false){
+  const rose = document.createElement("div");
+  rose.className = "falling-rose";
+  rose.textContent = "🌹";
+
+  const random = Math.random();
+
+  if(extraBig || random > 0.88){
+    rose.classList.add("big");
+  }
+
+  if(random > 0.96){
+    rose.classList.add("blur");
+  }
+
+  const size = extraBig
+    ? Math.random() * 55 + 65
+    : Math.random() * 28 + 24;
+
+  const duration = Math.random() * 6 + 7;
+  const drift = Math.random() * 240 - 120;
+  const rotate = Math.random() * 720 - 360;
+
+  rose.style.left = Math.random() * 100 + "vw";
+  rose.style.fontSize = size + "px";
+
+  rose.style.setProperty("--scale", Math.random() * .45 + .75);
+  rose.style.setProperty("--opacity", Math.random() * .35 + .55);
+  rose.style.setProperty("--drift", drift + "px");
+  rose.style.setProperty("--rotate", rotate + "deg");
+  rose.style.animationDuration = duration + "s";
+
+  roseRain.appendChild(rose);
+
+  setTimeout(() => {
+    rose.remove();
+  }, duration * 1000);
+}
+
+for(let i = 0; i < 12; i++){
+  setTimeout(() => {
+    createRose(i < 2);
+  }, i * 350);
+}
+
+setInterval(() => {
+  createRose();
+}, 650);
+
+for(let i = 0; i < 45; i++){
+  const spark = document.createElement("span");
+  spark.className = "spark";
+
+  spark.style.left = Math.random() * 100 + "%";
+  spark.style.top = Math.random() * 92 + "%";
+  spark.style.animationDelay = Math.random() * 2 + "s";
+
+  particles.appendChild(spark);
+}
+
+function openRoses(){
+  document.body.classList.add("opened");
+
+  for(let i = 0; i < 35; i++){
+    setTimeout(() => {
+      createRose(i % 6 === 0);
+    }, i * 55);
+  }
+
+  setTimeout(() => {
+    document.getElementById("intro").style.display = "none";
+    document.getElementById("note-wrap").style.display = "block";
+  }, 550);
+}
+</script>
+
+</body>
+</html>
